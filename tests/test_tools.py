@@ -188,6 +188,14 @@ class TestSchemaValidation:
         obj = ReadRecordInput(document_id="doc005")
         assert obj.document_id == "DOC005"  # normalised to uppercase
 
+    def test_csv_doc_id_accepted(self):
+        obj = ReadRecordInput(document_id="CSV")
+        assert obj.document_id == "CSV"
+
+    def test_lowercase_csv_doc_id_accepted_and_normalized(self):
+        obj = ReadRecordInput(document_id="csv")
+        assert obj.document_id == "CSV"
+
     def test_empty_report_title_rejected(self):
         with pytest.raises(ValidationError):
             SaveReportInput(title="", content="Some content")
